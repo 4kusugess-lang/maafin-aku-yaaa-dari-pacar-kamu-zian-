@@ -1,0 +1,693 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maafin Aku Ya Sayangg... 🥺</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts untuk tampilan imut -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti untuk efek merayakan kelulusan dimaafkan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .font-pacifico {
+            font-family: 'Pacifico', cursive;
+        }
+        /* Animasi mengapung */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+        /* Transisi kustom */
+        .slide-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Efek detak jantung */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .heartbeat {
+            animation: heartbeat 1.2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-pink-50 text-slate-700 min-h-screen flex flex-col justify-between overflow-x-hidden relative transition-colors duration-500 selection:bg-pink-200">
+
+    <!-- Latar Belakang Elemen Hati Mengapung Dekoratif -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0" id="floating-hearts">
+        <!-- Hati-hati kecil akan di-generate via JS -->
+    </div>
+
+    <!-- HEADER / NAVIGATION (Hanya terlihat di preview mode) -->
+    <header class="w-full p-4 flex justify-between items-center z-10 relative">
+        <div class="flex items-center space-x-2">
+            <span class="text-2xl">💝</span>
+            <span class="font-bold text-pink-600 tracking-wide text-sm md:text-base" id="header-logo">Forgive Me Project</span>
+        </div>
+        <!-- Tombol Buka Panel Edit -->
+        <button onclick="toggleEditor()" class="flex items-center space-x-1 bg-white/80 hover:bg-white border border-pink-200 px-4 py-2 rounded-full shadow-sm text-pink-600 font-semibold text-xs md:text-sm transition-all duration-300 hover:scale-105 active:scale-95">
+            <span>⚙️</span>
+            <span>Edit Konten & Tema</span>
+        </button>
+    </header>
+
+    <!-- KONTEN UTAMA SLIDE -->
+    <main class="flex-grow flex items-center justify-center px-4 py-6 z-10 relative">
+        <div class="w-full max-w-lg bg-white/90 backdrop-blur-md rounded-3xl shadow-xl border border-pink-100 p-6 md:p-8 relative overflow-hidden min-h-[480px] flex flex-col justify-between slide-transition" id="card-container">
+            
+            <!-- PROGRESS BAR SLIDE -->
+            <div class="flex items-center justify-center space-x-2 mb-6">
+                <div class="h-2 w-16 rounded-full transition-all duration-500" id="dot-1"></div>
+                <div class="h-2 w-16 rounded-full transition-all duration-500" id="dot-2"></div>
+            </div>
+
+            <!-- SLIDE 1: PERMINTAAN MAAF (SURAT) -->
+            <div id="slide-1" class="flex-grow flex flex-col justify-between slide-transition">
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 float-animation flex items-center justify-center text-6xl">
+                        🥺
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-pink-600 mb-2 font-pacifico" id="display-title-1">
+                        Maafin Aku Ya, Tataaaa...
+                    </h1>
+                    <p class="text-gray-500 text-xs md:text-sm italic mb-4" id="display-subtitle-1">
+                        Buka surat di bawah ini ya manis...
+                    </p>
+                </div>
+
+                <!-- Amplop Surat Interaktif -->
+                <div class="my-4 cursor-pointer group" onclick="openLetter()">
+                    <div class="bg-gradient-to-br from-pink-100 to-pink-200 border-2 border-pink-300 rounded-2xl p-6 shadow-inner transition-all duration-300 group-hover:scale-102 group-hover:shadow-md flex flex-col items-center justify-center min-h-[160px] relative">
+                        <!-- Segel Hati -->
+                        <div class="absolute -top-4 bg-pink-500 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md heartbeat text-lg z-10">
+                            ❤️
+                        </div>
+                        <p class="text-center text-pink-700 font-medium text-sm md:text-base px-2 italic" id="display-intro">
+                            "Aku tahu aku salah, dan lewat surat ini aku ingin mengungkapkan..."
+                        </p>
+                        <span class="text-xs text-pink-500 mt-4 underline group-hover:text-pink-700">Klik untuk baca selengkapnya 💌</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Navigasi Lanjut -->
+                <div class="flex justify-center mt-4">
+                    <button onclick="goToSlide(2)" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-6 rounded-2xl shadow-lg hover:shadow-pink-200 transition-all duration-300 hover:scale-102 active:scale-98 flex items-center justify-center space-x-2">
+                        <span>Lanjut Baca 💖</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: PERTANYAAN / KEPUTUSAN -->
+            <div id="slide-2" class="hidden flex-grow flex flex-col justify-between slide-transition opacity-0 transform translate-x-12">
+                <div class="text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 float-animation flex items-center justify-center text-6xl" id="slide-2-emoji">
+                        👉👈
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-pink-600 mb-4 font-pacifico" id="display-title-2">
+                        Kamu mau kan maafin aku?
+                    </h2>
+                    <p class="text-gray-600 text-sm md:text-base px-4" id="display-message-2">
+                        Aku janji bakal berusaha lebih baik lagi dan nggak ngulangin kesalahan yang sama. Please? 🥺
+                    </p>
+                </div>
+
+                <!-- Area Keputusan (Tombol Iya vs Nggak) -->
+                <div class="my-8 flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[120px]" id="decision-area">
+                    <!-- Tombol Iya -->
+                    <button onclick="acceptApology()" id="btn-yes" class="w-full sm:w-auto bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-2xl shadow-lg hover:shadow-green-200 transition-all duration-300 hover:scale-110 active:scale-95 text-lg flex items-center justify-center space-x-2">
+                        <span>Iya, dimaafin! 🥰</span>
+                    </button>
+
+                    <!-- Tombol Nggak (Yang bisa menghindar) -->
+                    <button onmouseover="avoidButton()" onclick="avoidButton()" ontouchstart="avoidButton(event)" id="btn-no" class="w-full sm:w-auto bg-red-400 hover:bg-red-500 text-white font-bold py-3 px-8 rounded-2xl shadow-md transition-all duration-300 text-lg absolute sm:static">
+                        Nggak! 😜
+                    </button>
+                </div>
+
+                <!-- Tombol Kembali -->
+                <div class="flex justify-between items-center mt-2 border-t border-gray-100 pt-4 text-xs">
+                    <button onclick="goToSlide(1)" class="text-gray-400 hover:text-pink-500 font-medium flex items-center space-x-1 transition-all">
+                        <span>⬅️ Baca ulang surat</span>
+                    </button>
+                    <span class="text-gray-300" id="display-sender-footer">Dari kamu untuk dia</span>
+                </div>
+            </div>
+
+            <!-- HASIL SETELAH DIMAAFKAN -->
+            <div id="slide-success" class="hidden flex-grow flex flex-col justify-center items-center text-center py-6 slide-transition opacity-0 scale-90">
+                <div class="w-32 h-32 mx-auto mb-6 flex items-center justify-center text-7xl animate-bounce">
+                    🎉💖
+                </div>
+                <h2 class="text-3xl font-bold text-green-600 mb-4 font-pacifico" id="display-success-title">
+                    Makasih Banyak Sayang! 🎉
+                </h2>
+                <p class="text-gray-700 text-base md:text-lg px-4 mb-6 leading-relaxed" id="display-success-msg">
+                    Kamu emang pacar terbaik di dunia! Aku sayang banget sama kamu. Janji nggak nakal lagi! 🥺❤️
+                </p>
+                <button onclick="resetStory()" class="bg-pink-100 text-pink-600 hover:bg-pink-200 font-bold py-2 px-6 rounded-full text-sm transition-all duration-300">
+                    Mulai Dari Awal ↩️
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full text-center p-4 text-xs text-gray-400 z-10 relative">
+        <p>Dibuat dengan segenap rasa penyesalan & cinta ❤️</p>
+    </footer>
+
+    <!-- POPUP MODAL SURAT LENGKAP -->
+    <div id="letter-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 md:p-8 shadow-2xl transform scale-95 transition-transform duration-300 border-4 border-pink-200 relative">
+            <button onclick="closeLetter()" class="absolute top-4 right-4 text-gray-400 hover:text-pink-500 text-2xl transition-all">
+                &times;
+            </button>
+            <div class="text-center mb-4">
+                <span class="text-4xl">📝</span>
+                <h3 class="text-xl font-bold text-pink-600 font-pacifico mt-2">Surat Dari Lubuk Hati</h3>
+            </div>
+            <!-- Isi Surat Panjang -->
+            <div class="text-gray-700 text-sm md:text-base space-y-4 max-h-[300px] overflow-y-auto pr-2 text-left leading-relaxed whitespace-pre-line" id="display-long-letter">
+                Sayang, aku minta maaf ya atas kesalahanku kemarin dan tadii. Aku sadar sikapku bikin kamu marah, ngambek. Aku sama sekali gak bermaksud begitu. 
+
+                Kamu adalah orang yang sangat berharga buat aku, dan aku nggak mau liat kamu marah sama ngambek karna aku, aku juga nggak mau hubungan kita merenggang .
+
+                Tolong dimaafin ya sayang? Janji deh bakal dengerin kamu lebih baik lagi ke depannya. I love you! 💕
+            </div>
+            <button onclick="closeLetter()" class="w-full mt-6 bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 rounded-2xl shadow-md transition-all">
+                Tutup & Lanjut 🌸
+            </button>
+        </div>
+    </div>
+
+    <!-- PANEL EDIT LIVE CUSTOMIZER (SIDEBAR) -->
+    <div id="editor-panel" class="fixed inset-y-0 right-0 w-full sm:w-96 bg-white shadow-2xl z-40 border-l border-pink-100 transform translate-x-full transition-transform duration-300 overflow-y-auto flex flex-col justify-between">
+        
+        <!-- Header Panel -->
+        <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-pink-50">
+            <div class="flex items-center space-x-2">
+                <span class="text-xl">⚙️</span>
+                <span class="font-bold text-pink-600">Sesuaikan Konten</span>
+            </div>
+            <button onclick="toggleEditor()" class="text-gray-400 hover:text-red-500 text-2xl font-bold px-2">
+                &times;
+            </button>
+        </div>
+
+        <!-- Form Pengeditan -->
+        <div class="p-6 space-y-6 flex-grow">
+            <p class="text-xs text-gray-500 italic">Kamu bisa langsung edit teks di bawah ini, dan tampilan di sebelah kiri akan berubah secara real-time! ✨</p>
+            
+            <!-- Tema Warna -->
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Tema Warna Web</label>
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="setTheme('pink')" class="h-8 rounded-full bg-pink-500 border-2 border-white shadow-sm hover:scale-105 transition-all text-white text-xs flex items-center justify-center font-bold">Pink</button>
+                    <button onclick="setTheme('red')" class="h-8 rounded-full bg-red-500 border-2 border-white shadow-sm hover:scale-105 transition-all text-white text-xs flex items-center justify-center font-bold">Red</button>
+                    <button onclick="setTheme('lavender')" class="h-8 rounded-full bg-purple-500 border-2 border-white shadow-sm hover:scale-105 transition-all text-white text-xs flex items-center justify-center font-bold">Purple</button>
+                    <button onclick="setTheme('peach')" class="h-8 rounded-full bg-orange-400 border-2 border-white shadow-sm hover:scale-105 transition-all text-white text-xs flex items-center justify-center font-bold">Peach</button>
+                </div>
+            </div>
+
+            <!-- Nama Pengirim & Penerima -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Panggilan Pacar</label>
+                    <input type="text" id="input-recipient" oninput="updateContent()" value="Sayang" class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-pink-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Nama Kamu</label>
+                    <input type="text" id="input-sender" oninput="updateContent()" value="Aku" class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-pink-500">
+                </div>
+            </div>
+
+            <!-- Judul Slide 1 -->
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Judul Utama Slide 1</label>
+                <input type="text" id="input-title-1" oninput="updateContent()" value="Maafin Aku Ya, {Pacar}... 🥺" class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-pink-500">
+            </div>
+
+            <!-- Cuplikan Amplop -->
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Teks di Luar Amplop</label>
+                <input type="text" id="input-intro" oninput="updateContent()" value="Aku tahu aku salah, dan lewat surat ini aku ingin mengungkapkan..." class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-pink-500">
+            </div>
+
+            <!-- Isi Surat Panjang -->
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Isi Surat Lengkap (Modal)</label>
+                <textarea id="input-long-letter" oninput="updateContent()" rows="4" class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-pink-500 resize-none">Sayang, aku minta maaf ya atas kesalahanku kemarin. Aku sadar sikapku bikin kamu sedih dan kecewa. Aku sama sekali gak bermaksud begitu. 
+
+Kamu adalah orang yang sangat berharga buat aku, dan aku benci fakta kalau aku udah bikin air mata atau beban pikiran di kamu.
+
+Tolong dimaafin ya sayang? Janji deh bakal dengerin kamu lebih baik lagi ke depannya. I love you! 💕</textarea>
+            </div>
+
+            <!-- Judul & Pesan Slide 2 -->
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Judul Slide 2</label>
+                <input type="text" id="input-title-2" oninput="updateContent()" value="Kamu mau kan maafin aku?" class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-pink-500">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Pesan Slide 2</label>
+                <textarea id="input-message-2" oninput="updateContent()" rows="2" class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-pink-500 resize-none">Aku janji bakal berusaha lebih baik lagi dan nggak ngulangin kesalahan yang sama. Please? 🥺</textarea>
+            </div>
+
+            <!-- Pesan Sukses -->
+            <div>
+                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Pesan Saat Dimaafkan 🎉</label>
+                <textarea id="input-success-msg" oninput="updateContent()" rows="2" class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-pink-500 resize-none">Kamu emang pacar terbaik di dunia! Aku sayang banget sama kamu. Janji nggak nakal lagi! 🥺❤️</textarea>
+            </div>
+        </div>
+
+        <!-- Footer Panel -->
+        <div class="p-4 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
+            <button onclick="toggleEditor()" class="w-full bg-pink-500 text-white font-bold py-2 px-4 rounded-xl shadow-md hover:bg-pink-600 transition-all text-sm text-center">
+                Selesai Mengedit 👍
+            </button>
+        </div>
+    </div>
+
+    <!-- AUDIO/MUSIC (Hanya opsional, bisa diganti link musik kesukaan) -->
+    <div class="hidden">
+        <audio id="bg-music" loop>
+            <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-experience-1123.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- AUDIO CONTROLLER FLOATING -->
+    <button onclick="toggleMusic()" id="music-btn" class="fixed bottom-4 right-4 bg-white/80 hover:bg-white p-3 rounded-full shadow-lg border border-pink-200 z-30 transition-all hover:scale-105 active:scale-95 flex items-center justify-center">
+        <span id="music-icon" class="text-lg">🔇</span>
+    </button>
+
+    <script>
+        // STATE UTAMA APLIKASI
+        let currentSlide = 1;
+        let isMusicPlaying = false;
+        let currentTheme = 'pink';
+
+        // Konfigurasi Tema Warna Tailwind Class Mapping
+        const themes = {
+            pink: {
+                bg: 'bg-pink-50',
+                text: 'text-pink-600',
+                border: 'border-pink-200',
+                cardBorder: 'border-pink-100',
+                btnPrimary: 'bg-pink-500',
+                btnPrimaryHover: 'hover:bg-pink-600',
+                btnPrimaryShadow: 'hover:shadow-pink-200',
+                accent: 'text-pink-500',
+                accentHover: 'hover:text-pink-700',
+                envelopeBg: 'from-pink-100 to-pink-200',
+                envelopeBorder: 'border-pink-300'
+            },
+            red: {
+                bg: 'bg-red-50',
+                text: 'text-red-600',
+                border: 'border-red-200',
+                cardBorder: 'border-red-100',
+                btnPrimary: 'bg-red-500',
+                btnPrimaryHover: 'hover:bg-red-600',
+                btnPrimaryShadow: 'hover:shadow-red-200',
+                accent: 'text-red-500',
+                accentHover: 'hover:text-red-700',
+                envelopeBg: 'from-red-100 to-red-200',
+                envelopeBorder: 'border-red-300'
+            },
+            lavender: {
+                bg: 'bg-purple-50',
+                text: 'text-purple-600',
+                border: 'border-purple-200',
+                cardBorder: 'border-purple-100',
+                btnPrimary: 'bg-purple-500',
+                btnPrimaryHover: 'hover:bg-purple-600',
+                btnPrimaryShadow: 'hover:shadow-purple-200',
+                accent: 'text-purple-500',
+                accentHover: 'hover:text-purple-700',
+                envelopeBg: 'from-purple-100 to-purple-200',
+                envelopeBorder: 'border-purple-300'
+            },
+            peach: {
+                bg: 'bg-amber-50',
+                text: 'text-amber-600',
+                border: 'border-amber-200',
+                cardBorder: 'border-amber-100',
+                btnPrimary: 'bg-amber-500',
+                btnPrimaryHover: 'hover:bg-amber-600',
+                btnPrimaryShadow: 'hover:shadow-amber-200',
+                accent: 'text-amber-500',
+                accentHover: 'hover:text-amber-700',
+                envelopeBg: 'from-amber-100 to-amber-200',
+                envelopeBorder: 'border-amber-300'
+            }
+        };
+
+        // Inisialisasi awal saat window dimuat
+        window.onload = function() {
+            generateFloatingHearts();
+            updateContent();
+            updateSlideIndicators();
+            
+            // Mencoba autostart music pada interaksi pertama user agar sesuai kebijakan browser
+            document.body.addEventListener('click', function() {
+                const audio = document.getElementById('bg-music');
+                if(!isMusicPlaying && audio.paused) {
+                    // Cukup trigger play jika user mengklik layar
+                }
+            }, { once: true });
+        }
+
+        // FUNGSI NAVIGASI SLIDE
+        function goToSlide(slideNum) {
+            const slide1 = document.getElementById('slide-1');
+            const slide2 = document.getElementById('slide-2');
+            const successSlide = document.getElementById('slide-success');
+
+            currentSlide = slideNum;
+            updateSlideIndicators();
+
+            if (slideNum === 1) {
+                // Tampilkan slide 1
+                slide1.classList.remove('hidden');
+                setTimeout(() => {
+                    slide1.classList.remove('opacity-0', 'transform', '-translate-x-12');
+                }, 50);
+
+                // Sembunyikan slide 2
+                slide2.classList.add('opacity-0', 'transform', 'translate-x-12');
+                setTimeout(() => { slide2.classList.add('hidden'); }, 500);
+
+                // Sembunyikan slide sukses
+                successSlide.classList.add('hidden');
+            } else if (slideNum === 2) {
+                // Sembunyikan slide 1
+                slide1.classList.add('opacity-0', 'transform', '-translate-x-12');
+                setTimeout(() => { slide1.classList.add('hidden'); }, 500);
+
+                // Tampilkan slide 2
+                slide2.classList.remove('hidden');
+                setTimeout(() => {
+                    slide2.classList.remove('opacity-0', 'transform', 'translate-x-12');
+                    resetNoButton(); // Kembalikan posisi tombol No jika pernah berpindah
+                }, 50);
+
+                // Sembunyikan slide sukses
+                successSlide.classList.add('hidden');
+            }
+        }
+
+        // UPDATE STATUS PROGRESS BULATAN DI ATAS CARD
+        function updateSlideIndicators() {
+            const dot1 = document.getElementById('dot-1');
+            const dot2 = document.getElementById('dot-2');
+            const theme = themes[currentTheme];
+
+            if (currentSlide === 1) {
+                dot1.className = `h-2 w-8 rounded-full ${theme.btnPrimary} transition-all duration-300`;
+                dot2.className = `h-2 w-2 rounded-full bg-gray-200 transition-all duration-300`;
+            } else if (currentSlide === 2) {
+                dot1.className = `h-2 w-2 rounded-full bg-gray-200 transition-all duration-300`;
+                dot2.className = `h-2 w-8 rounded-full ${theme.btnPrimary} transition-all duration-300`;
+            } else {
+                // Di slide sukses, sembunyikan bulatan progress
+                dot1.className = `h-2 w-0 rounded-full transition-all duration-300 opacity-0`;
+                dot2.className = `h-2 w-0 rounded-full transition-all duration-300 opacity-0`;
+            }
+        }
+
+        // FUNGSI UNTUK MERUBAH ISI KONTEN SECARA REAL-TIME DARI PANEL EDIT
+        function updateContent() {
+            const recipient = document.getElementById('input-recipient').value || 'Sayang';
+            const sender = document.getElementById('input-sender').value || 'Aku';
+            
+            // Format Template Teks
+            let title1 = document.getElementById('input-title-1').value;
+            title1 = title1.replace(/{Pacar}/g, recipient).replace(/{Kamu}/g, sender);
+            
+            const intro = document.getElementById('input-intro').value;
+            const longLetter = document.getElementById('input-long-letter').value;
+            const title2 = document.getElementById('input-title-2').value.replace(/{Pacar}/g, recipient);
+            const message2 = document.getElementById('input-message-2').value;
+            const successMsg = document.getElementById('input-success-msg').value;
+
+            // Set ke Element Display
+            document.getElementById('display-title-1').innerText = title1;
+            document.getElementById('display-intro').innerText = `"${intro}"`;
+            document.getElementById('display-long-letter').innerText = longLetter;
+            document.getElementById('display-title-2').innerText = title2;
+            document.getElementById('display-message-2').innerText = message2;
+            document.getElementById('display-success-msg').innerText = successMsg;
+            document.getElementById('display-sender-footer').innerText = `Dari ${sender} untuk ${recipient} ❤️`;
+        }
+
+        // BUKA DAN TUTUP MODAL SURAT LENGKAP
+        function openLetter() {
+            const modal = document.getElementById('letter-modal');
+            const modalContent = modal.querySelector('div');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            }, 50);
+        }
+
+        function closeLetter() {
+            const modal = document.getElementById('letter-modal');
+            const modalContent = modal.querySelector('div');
+            
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // FUNGSI MEMINDAHKAN TOMBOL "TIDAK MAU MAAFIN" (INTERAKTIF LUCU)
+        function avoidButton(event) {
+            // Cegah perilaku default jika disentuh di mobile
+            if(event) event.preventDefault();
+
+            const btnNo = document.getElementById('btn-no');
+            const decisionArea = document.getElementById('decision-area');
+            
+            // Hitung batasan area agar tombol tidak keluar dari container card utama
+            const cardWidth = decisionArea.clientWidth;
+            const cardHeight = decisionArea.clientHeight;
+
+            // Generate posisi random yang aman
+            const randomX = Math.random() * (cardWidth - btnNo.offsetWidth - 20) + 10;
+            const randomY = Math.random() * (cardHeight - btnNo.offsetHeight - 20) + 10;
+
+            // Beri efek absolute & letakkan ke posisi baru
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+
+            // Ubah emoji slide 2 secara kocak saat mencoba menolak
+            const emojis = ['🥺', '💔', '😢', '🤨', '😭', '🩹'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            document.getElementById('slide-2-emoji').innerText = randomEmoji;
+        }
+
+        function resetNoButton() {
+            const btnNo = document.getElementById('btn-no');
+            btnNo.style.position = '';
+            btnNo.style.left = '';
+            btnNo.style.top = '';
+            document.getElementById('slide-2-emoji').innerText = '👉👈';
+        }
+
+        // FUNGSI MENERIMA MAAF (TOMBOL IYA)
+        function acceptApology() {
+            const slide2 = document.getElementById('slide-2');
+            const successSlide = document.getElementById('slide-success');
+
+            // Trigger Confetti Party! 🎉
+            triggerConfetti();
+
+            currentSlide = 3; // Menandakan sukses dimaafkan
+            updateSlideIndicators();
+
+            // Sembunyikan slide 2
+            slide2.classList.add('opacity-0', 'transform', '-translate-x-12');
+            setTimeout(() => { slide2.classList.add('hidden'); }, 500);
+
+            // Tampilkan slide sukses
+            successSlide.classList.remove('hidden');
+            setTimeout(() => {
+                successSlide.classList.remove('opacity-0', 'scale-90');
+            }, 50);
+        }
+
+        // RESET SELURUH ALUR CERITA
+        function resetStory() {
+            const successSlide = document.getElementById('slide-success');
+            successSlide.classList.add('opacity-0', 'scale-90');
+            setTimeout(() => {
+                successSlide.classList.add('hidden');
+                goToSlide(1);
+            }, 500);
+        }
+
+        // FUNGSI MODAL EDIT CONTROLLER (OPEN/CLOSE)
+        function toggleEditor() {
+            const panel = document.getElementById('editor-panel');
+            if (panel.classList.contains('translate-x-full')) {
+                panel.classList.remove('translate-x-full');
+            } else {
+                panel.classList.add('translate-x-full');
+            }
+        }
+
+        // TEMA WARNA CONTROLLER
+        function setTheme(themeName) {
+            currentTheme = themeName;
+            const t = themes[themeName];
+
+            // 1. Ubah latar belakang body
+            document.body.className = `${t.bg} text-slate-700 min-h-screen flex flex-col justify-between overflow-x-hidden relative transition-colors duration-500 selection:bg-pink-200`;
+
+            // 2. Ubah warna text logo header
+            document.getElementById('header-logo').className = `font-bold ${t.text} tracking-wide text-sm md:text-base`;
+
+            // 3. Ubah warna tombol navigasi yang aktif di slide indicator
+            updateSlideIndicators();
+
+            // 4. Ubah warna tombol & amplop di Slide 1
+            const slide1Title = document.getElementById('display-title-1');
+            slide1Title.className = `text-2xl md:text-3xl font-bold ${t.text} mb-2 font-pacifico`;
+
+            const envelope = document.querySelector('.group > div');
+            envelope.className = `bg-gradient-to-br ${t.envelopeBg} border-2 ${t.envelopeBorder} rounded-2xl p-6 shadow-inner transition-all duration-300 group-hover:scale-102 group-hover:shadow-md flex flex-col items-center justify-center min-h-[160px] relative`;
+            
+            const envelopeHeart = envelope.querySelector('.heartbeat');
+            envelopeHeart.className = `absolute -top-4 ${t.btnPrimary} text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md heartbeat text-lg z-10`;
+
+            const envelopeText = document.getElementById('display-intro');
+            envelopeText.className = `text-center text-slate-700 font-medium text-sm md:text-base px-2 italic`;
+
+            const envelopeLink = envelope.querySelector('span');
+            envelopeLink.className = `text-xs ${t.accent} mt-4 underline group-hover:text-slate-800`;
+
+            const slide1Btn = document.querySelector('#slide-1 button');
+            slide1Btn.className = `w-full ${t.btnPrimary} ${t.btnPrimaryHover} text-white font-bold py-3 px-6 rounded-2xl shadow-lg ${t.btnPrimaryShadow} transition-all duration-300 hover:scale-102 active:scale-98 flex items-center justify-center space-x-2`;
+
+            // 5. Ubah warna di Slide 2
+            const slide2Title = document.getElementById('display-title-2');
+            slide2Title.className = `text-2xl md:text-3xl font-bold ${t.text} mb-4 font-pacifico`;
+
+            const backBtn = document.querySelector('#slide-2 button');
+            backBtn.className = `text-gray-400 ${t.accentHover} font-medium flex items-center space-x-1 transition-all`;
+
+            // 6. Ubah warna di Modal Surat
+            const modalTitle = document.querySelector('#letter-modal h3');
+            modalTitle.className = `text-xl font-bold ${t.text} font-pacifico mt-2`;
+            
+            const modalBtn = document.querySelector('#letter-modal button:last-child');
+            modalBtn.className = `w-full mt-6 ${t.btnPrimary} ${t.btnPrimaryHover} text-white font-bold py-3 rounded-2xl shadow-md transition-all`;
+
+            // Regenerate decorative hearts dengan warna tema baru
+            generateFloatingHearts();
+        }
+
+        // GENERATE ELEMEN DEKORASI HATI
+        function generateFloatingHearts() {
+            const container = document.getElementById('floating-hearts');
+            container.innerHTML = ''; // bersihkan
+
+            const colors = {
+                pink: ['#f43f5e', '#ec4899', '#f472b6', '#fbcfe8'],
+                red: ['#dc2626', '#ef4444', '#f87171', '#fca5a5'],
+                lavender: ['#8b5cf6', '#a78bfa', '#c4b5fd', '#ddd6fe'],
+                peach: ['#f97316', '#fb923c', '#fdba74', '#fed7aa']
+            };
+
+            const activeColors = colors[currentTheme];
+
+            // Buat sekitar 15 hati mengambang secara random
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                const size = Math.random() * (30 - 12) + 12;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * (12 - 6) + 6;
+                const color = activeColors[Math.floor(Math.random() * activeColors.length)];
+
+                heart.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}" width="${size}" height="${size}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+                heart.style.position = 'absolute';
+                heart.style.left = `${left}%`;
+                heart.style.top = `${top}%`;
+                heart.style.opacity = Math.random() * (0.6 - 0.2) + 0.2;
+                heart.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+                heart.style.pointerEvents = 'none';
+
+                container.appendChild(heart);
+            }
+        }
+
+        // FUNGSI MUSIK LATAR BELAKANG
+        function toggleMusic() {
+            const audio = document.getElementById('bg-music');
+            const icon = document.getElementById('music-icon');
+
+            if (isMusicPlaying) {
+                audio.pause();
+                icon.innerText = '🔇';
+                isMusicPlaying = false;
+            } else {
+                audio.play().then(() => {
+                    icon.innerText = '🎵';
+                    isMusicPlaying = true;
+                }).catch(err => {
+                    // Penanganan browser melarang autoplay jika belum berinteraksi
+                    alert("Klik area mana saja pada layar terlebih dahulu sebelum memutar musik! ✨");
+                });
+            }
+        }
+
+        // FUNGSI CELEBRATION CONFETTI (DARI CANVAS-CONFETTI LIBRARY)
+        function triggerConfetti() {
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#f43f5e', '#ec4899', '#f472b6', '#34d399']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#f43f5e', '#ec4899', '#f472b6', '#34d399']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
+
+```
+
